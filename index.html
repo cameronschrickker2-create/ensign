@@ -9,12 +9,11 @@
 <meta name="theme-color" content="#F7F5F0">
 <meta property="og:title" content="Ensign Studio: your brand, flown high">
 <meta property="og:description" content="Research, identity, websites, shops, CRMs and launch videos, built as one system in about three weeks.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <script>
 (function(){var r=document.documentElement;function z(){var w=innerWidth,k=w>860?Math.min(1.55,Math.max(1,w/1600)):1;r.style.setProperty('--z',k);r.style.setProperty('--gut',Math.max(20,(w-Math.min(w,1240*k))/2+20*k)+'px');}z();addEventListener('resize',z);})();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"vendor/three/three.module.js","three/addons/":"vendor/three/addons/"}}</script>
 <style>
 /* Ensign Studio: deep ink, paper, signal red (the flag). Unbounded display, Inter body, JetBrains Mono labels. */
 :root{
@@ -169,6 +168,11 @@ form{background:var(--ink2);color:var(--paper);box-shadow:0 24px 60px -36px rgba
 label{font-size:14px;font-weight:500;color:var(--muted);display:grid;gap:7px}
 input,textarea,select{font:inherit;font-family:var(--sans);font-size:16px;color:var(--paper);background:#E9E5DD;border:1px solid var(--line);border-radius:14px;padding:13px 14px;width:100%;text-transform:none;letter-spacing:0}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--signal)}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--signal);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none;transition:top .2s}.skip:focus{top:12px}
+main:focus{outline:none}
+fieldset.needs{border:0;margin:0;padding:0;min-width:0;display:grid;gap:7px}fieldset.needs legend{font-size:14px;font-weight:500;color:var(--muted);padding:0;margin-bottom:7px}
+.privnote{margin:2px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}.privnote a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}.flinks a{color:inherit;text-decoration:none}.flinks a:hover{color:var(--paper);text-decoration:underline}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;color:var(--paper);font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
 .pills input{width:auto;accent-color:var(--signal)}
@@ -395,16 +399,18 @@ body.sending .edgeglow{opacity:1}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="edgeglow" aria-hidden="true"></div>
-<nav class="mmenu" id="mmenu" aria-label="Menu"><a href="#build" style="--k:0">What we build</a><a href="#work" style="--k:1">Work</a><a href="#process" style="--k:2">Process</a><a href="#pricing" style="--k:3">Pricing</a><a href="#start" style="--k:4">Start a build</a></nav>
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="Ensign Studio home"><svg class="mark" viewBox="0 0 56 64" aria-hidden="true"><rect class="ink" x="0" y="0" width="9" height="64"/><path class="fl" d="M9 0H56L49 7.5L56 15H9Z"/><rect class="ink" x="9" y="24.5" width="32" height="15"/><rect class="ink" x="9" y="49" width="44" height="15"/></svg>Ensign Studio</a>
   <nav class="links"><a href="#build">What we build</a><a href="#work">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a></nav>
   <a class="btn" href="#start">Start a build</a>
   <button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i><i></i></button>
 </div></header>
+<nav class="mmenu" id="mmenu" aria-label="Menu"><a href="#build" style="--k:0">What we build</a><a href="#work" style="--k:1">Work</a><a href="#process" style="--k:2">Process</a><a href="#pricing" style="--k:3">Pricing</a><a href="#start" style="--k:4">Start a build</a></nav>
 
+<main id="main" tabindex="-1">
 <section class="hero" id="top">
   <div class="wrap">
     <div>
@@ -458,7 +464,7 @@ body.sending .edgeglow{opacity:1}
         <img class="lap-photo" src="media/isimork/desk.webp" width="1600" height="1044" alt="A man at his laptop, browsing the IsiMork Electrical website and office app" loading="lazy">
         <div class="lapscreen" id="lapScreen">
           <div class="lbar"><i></i><i></i><i></i><span id="lapUrl">isimorkelectrical.co.za</span></div>
-          <div class="lview" id="lapView" tabindex="0" aria-label="IsiMork page preview. Swipe or scroll on the laptop to view."><img id="lapImg" src="media/isimork/site.webp" alt="" draggable="false"></div>
+          <div class="lview" id="lapView" tabindex="0" role="region" aria-label="IsiMork page preview. Swipe or scroll on the laptop to view."><img id="lapImg" src="media/isimork/site.webp" alt="The IsiMork Electrical website, full page: services, recent jobs and a quote form" draggable="false"></div>
           <div class="lglare" aria-hidden="true"></div>
         </div>
         <span class="lhint" id="lapHint">Swipe on the laptop to view ↕</span>
@@ -477,7 +483,7 @@ body.sending .edgeglow{opacity:1}
     </div>
     <div class="xshow" id="xshow">
       <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
-      <div class="xbrowser"><div class="wbar"><i></i><i></i><i></i><span>xclusiveservice.co.za</span></div><div class="xview" id="xview" tabindex="0" aria-label="Xclusive Service website preview. Scroll to browse."><img src="media/xclusive/site.webp" alt="The Xclusive Service website: hero, services, gallery of event jobs, the Try it product preview and the quote form" loading="lazy" width="1000" height="6526"></div></div>
+      <div class="xbrowser"><div class="wbar"><i></i><i></i><i></i><span>xclusiveservice.co.za</span></div><div class="xview" id="xview" tabindex="0" role="region" aria-label="Xclusive Service website preview. Scroll to browse."><img src="media/xclusive/site.webp" alt="The Xclusive Service website: hero, services, gallery of event jobs, the Try it product preview and the quote form" loading="lazy" width="1000" height="6526"></div></div>
       <div class="xphone"><img src="media/xclusive/mobile.webp" alt="The Xclusive Service website on a phone" loading="lazy" width="390" height="844"></div>
     </div>
   </article>
@@ -518,15 +524,17 @@ body.sending .edgeglow{opacity:1}
     <label for="f-biz">Business name<input id="f-biz" name="business" required></label>
     <div class="two"><label for="f-phone">WhatsApp or phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="e.g. 082 123 4567"></label><label for="f-email"><span>Email <span class="opt">(optional)</span></span><input id="f-email" name="email" type="email" autocomplete="email"></label></div>
     <label for="f-what">What does your business do?<input id="f-what" name="what" placeholder="e.g. bakery in Durbanville"></label>
-    <label>What do you need?<div class="pills" id="needs"></div></label>
+    <fieldset class="needs"><legend>What do you need?</legend><div class="pills" id="needs"></div></fieldset>
     <label for="f-msg">Anything else<textarea id="f-msg" name="msg" rows="3"></textarea></label>
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn" type="submit" id="sendBtn" style="justify-self:start"><span class="morph" id="sendTxt">Send my brief →</span><span class="count" id="sendCount" aria-hidden="true">0</span></button>
+    <p class="privnote">We use these details only to reply to your brief with a plan and a price. Your brief is delivered to our inbox by Web3Forms. We don't add you to a mailing list or share your details. <a href="privacy.html">Privacy policy</a></p>
     <div class="sent" id="sent" role="status"></div>
   </form>
 </div></section>
+</main>
 
-<footer><div class="wrap"><a class="logo" href="#top"><svg class="mark" viewBox="0 0 56 64" aria-hidden="true"><rect class="ink" x="0" y="0" width="9" height="64"/><path class="fl" d="M9 0H56L49 7.5L56 15H9Z"/><rect class="ink" x="9" y="24.5" width="32" height="15"/><rect class="ink" x="9" y="49" width="44" height="15"/></svg>Ensign Studio</a><span>Brands, flown high · Cape Town, South Africa</span><span>© <span id="yr"></span> Ensign Studio</span></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top"><svg class="mark" viewBox="0 0 56 64" aria-hidden="true"><rect class="ink" x="0" y="0" width="9" height="64"/><path class="fl" d="M9 0H56L49 7.5L56 15H9Z"/><rect class="ink" x="9" y="24.5" width="32" height="15"/><rect class="ink" x="9" y="49" width="44" height="15"/></svg>Ensign Studio</a><span>Brands, flown high · Cape Town, South Africa</span><span class="flinks"><a href="mailto:ensignstudio@outlook.com">ensignstudio@outlook.com</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span><span>© <span id="yr"></span> Ensign Studio</span></div></footer>
 
 <script>
 // ===== Contact details: fill these in to receive briefs =====
@@ -669,7 +677,8 @@ sw.addEventListener('click', () => {
 });
 // 5 + 7 phone menu: the icon morphs to a cross and the links fan out one by one
 const mb = $('#menubtn'), mm = $('#mmenu');
-const setMenu = open => { mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); mm.classList.toggle('open', open); };
+const setMenu = open => { mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); mm.classList.toggle('open', open); mm.inert = !open; };
+mm.inert = true;
 mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
 mm.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); closeFilm(); } });
@@ -700,13 +709,13 @@ function closeFilm() {
 }
 // 8 odometer: digits roll into place with a motion blur
 function buildOdo(el, value) {
-  const str = String(value); el.textContent = ''; el.classList.add('odo'); el.dataset.odoWrap = str; el.setAttribute('aria-label', el.getAttribute('aria-label') || str);
+  const str = String(value); el.textContent = ''; el.classList.add('odo'); el.dataset.odoWrap = str; el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.getAttribute('aria-label') || str);
   [...str].forEach(ch => { if (/\d/.test(ch)) { const d = document.createElement('span'); d.className = 'd'; d.innerHTML = `<span aria-hidden="true">${[...Array(10)].map((_, i) => `<b>${i}</b>`).join('')}</span>`; d.dataset.to = ch; el.appendChild(d); } else { const t = document.createElement('span'); t.textContent = ch === ' ' ? '\u00a0' : ch; t.setAttribute('aria-hidden', 'true'); el.appendChild(t); } });
 }
 function rollTo(el) { el.classList.remove('done'); el.classList.add('rolling'); el.querySelectorAll('.d').forEach((d, i) => { const col = d.firstChild; col.style.transition = 'none'; col.style.transform = 'translateY(0)'; void col.offsetWidth; col.style.transition = ''; col.style.transitionDelay = (i * 70) + 'ms'; col.style.transform = `translateY(-${+d.dataset.to}em)`; }); setTimeout(() => el.classList.add('done'), 1300 + el.querySelectorAll('.d').length * 70); }
 const odos = [];
 document.querySelectorAll('[data-odo]').forEach(el => { buildOdo(el, el.dataset.odo); odos.push(el); });
-document.querySelectorAll('.tier .price, .plan i').forEach(el => { const txt = el.textContent.trim(); el.setAttribute('aria-label', txt); const wrap = document.createElement('span'); el.textContent = ''; el.appendChild(wrap); buildOdo(wrap, txt); odos.push(wrap); });
+document.querySelectorAll('.tier .price, .plan i').forEach(el => { const txt = el.textContent.trim(); el.setAttribute('role', 'img'); el.setAttribute('aria-label', txt); const wrap = document.createElement('span'); el.textContent = ''; el.appendChild(wrap); buildOdo(wrap, txt); odos.push(wrap); });
 if (reduced) odos.forEach(o => o.querySelectorAll('.d').forEach(d => { d.firstChild.style.transform = `translateY(-${+d.dataset.to}em)`; }));
 else odos.forEach(o => new IntersectionObserver(([e], ob) => { if (e.isIntersecting && o.offsetParent) { ob.disconnect(); rollTo(o); } }, { threshold: .6 }).observe(o));
 
