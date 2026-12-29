@@ -301,14 +301,91 @@ section{padding:calc(110px * var(--z,1)) 0}
   .now,.hint{zoom:var(--z,1);right:calc(var(--gut,40px) / var(--z,1))}
   .hero::after{background:linear-gradient(90deg,rgba(17,21,28,.94) 0,rgba(17,21,28,.74) calc(var(--tx,46vw) - 260px),rgba(17,21,28,0) calc(var(--tx,46vw) + 80px)),linear-gradient(0deg,rgba(17,21,28,.85) 0%,rgba(17,21,28,0) 22%)}
 }
+
+/* ===== high-craft transitions ===== */
+[hidden]{display:none!important}
+/* 1 edge glow while a brief is sending */
+.edgeglow{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;transition:opacity .5s}
+.edgeglow::before{content:"";position:absolute;inset:0;padding:3px;border-radius:0;background:conic-gradient(from var(--a),#F2704E,#FFB199,#7DB4F0,#C9A0F5,#F2704E);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 2.4s linear infinite;filter:blur(1px)}
+.edgeglow::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px 6px rgba(242,112,78,.35),inset 0 0 140px 20px rgba(125,180,240,.18);animation:breathe2 1.8s ease-in-out infinite}
+@keyframes breathe2{50%{opacity:.55}}
+body.sending .edgeglow{opacity:1}
+/* 2 arc path: a dot flies from a ticked need to the send button */
+.arcdot{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(242,112,78,.25);z-index:90;pointer-events:none}
+#sendBtn{position:relative}
+#sendBtn .count{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--paper);color:#fff;font:600 12px/24px var(--sans);text-align:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#sendBtn .count.on{transform:scale(1)}
+#sendBtn .count.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{30%{transform:scale(1.35,.8)}60%{transform:scale(.9,1.12)}100%{transform:scale(1)}}
+/* 3 squash and stretch toggle */
+.billing{display:flex;align-items:center;gap:14px;margin:-18px 0 26px;font-weight:600;font-size:15px}
+.billing span{color:var(--muted);transition:color .3s}.billing span.on{color:var(--paper)}
+.sw{position:relative;width:64px;height:34px;border-radius:999px;border:0;background:#D2CBBF;cursor:pointer;transition:background .35s;padding:0;flex:none}
+.sw[aria-checked="true"]{background:var(--signal-strong)}
+.sw i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .42s cubic-bezier(.5,1.6,.4,1)}
+.sw[aria-checked="true"] i{left:34px}
+.sw.squash i{animation:squash .42s cubic-bezier(.4,0,.2,1)}
+@keyframes squash{0%{transform:scale(1)}35%{transform:scaleX(1.45) scaleY(.78)}70%{transform:scaleX(.9) scaleY(1.1)}100%{transform:scale(1)}}
+.pricebox [data-view]{animation:viewin .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes viewin{from{opacity:0;transform:translateY(14px)}}
+.pricebox .plans{margin-top:0}
+.pricebox .plans .plan{padding:26px;border-style:solid;background:var(--ink2);flex-direction:column;align-items:flex-start}
+.pricebox .plans .plan i{font-size:34px;letter-spacing:-.02em}
+/* 4 text morph */
+.morph{display:inline-flex;white-space:pre}
+.morph .c{display:inline-block;transition:opacity .22s,filter .22s,transform .22s}
+.morph .c.out{opacity:0;filter:blur(4px);transform:translateY(-6px)}
+.morph .c.in{animation:charin .36s cubic-bezier(.2,.9,.2,1) both}
+@keyframes charin{from{opacity:0;filter:blur(6px);transform:translateY(8px)}}
+/* 5 + 7 phone menu: icon morph and staggered fan-out */
+.menubtn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--nline);background:rgba(255,255,255,.06);position:relative;cursor:pointer;margin-left:8px}
+.menubtn i{position:absolute;left:13px;width:18px;height:2px;border-radius:2px;background:var(--nfg);transition:transform .38s cubic-bezier(.5,1.5,.4,1),opacity .2s,top .38s cubic-bezier(.5,1.5,.4,1)}
+.menubtn i:nth-child(1){top:15px}.menubtn i:nth-child(2){top:21px}.menubtn i:nth-child(3){top:27px}
+.menubtn[aria-expanded="true"] i:nth-child(1){top:21px;transform:rotate(45deg)}
+.menubtn[aria-expanded="true"] i:nth-child(2){opacity:0;transform:scaleX(.2)}
+.menubtn[aria-expanded="true"] i:nth-child(3){top:21px;transform:rotate(-45deg)}
+.mmenu{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:55;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.mmenu a{pointer-events:auto;padding:12px 18px;border-radius:999px;background:rgba(17,21,28,.92);backdrop-filter:blur(12px);border:1px solid var(--nline);color:var(--nfg);text-decoration:none;font-weight:600;opacity:0;transform:translate(16px,-12px) scale(.8);transition:opacity .3s,transform .45s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--k)*55ms)}
+.mmenu.open a{opacity:1;transform:none}
+.mmenu:not(.open) a{pointer-events:none;transition-delay:calc((4 - var(--k))*35ms)}
+@media(max-width:820px){.menubtn{display:inline-block}}
+/* 6 genie: the film player sucks back into its button */
+.filmbtn{display:inline-flex;align-items:center;gap:10px}
+.filmbtn .pp{width:22px;height:22px;border-radius:50%;background:var(--signal);display:grid;place-items:center}
+.filmbtn .pp::before{content:"";border-left:7px solid #fff;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+.film{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:max(16px,4vw);background:rgba(7,9,12,.0);transition:background .4s}
+.film.on{background:rgba(7,9,12,.86)}
+.film .box{position:relative;width:min(1200px,100%);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 40px 120px -20px rgba(242,112,78,.35);transform-origin:50% 100%}
+.film video{width:100%;height:100%;display:block}
+.film .x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(17,21,28,.6);backdrop-filter:blur(8px);color:#fff;font-size:20px;cursor:pointer}
+/* 8 odometer */
+.odo{display:inline-flex;overflow:hidden;vertical-align:bottom;line-height:1}
+.odo .d{display:inline-block;height:1em;overflow:hidden;position:relative}
+.odo .d span{display:flex;flex-direction:column;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),filter 1.3s cubic-bezier(.2,.8,.2,1)}
+.odo .d span b{display:block;height:1em;line-height:1;font:inherit;color:inherit;margin:0}
+.odo.rolling .d span{filter:blur(2px)}
+.odo.done .d span{filter:none}
+/* 10 ring closes into a check */
+.donering{width:46px;height:46px;flex:none}
+.donering circle{fill:transparent;stroke:#7DB4F0;stroke-width:3;stroke-dasharray:139;stroke-dashoffset:139;transform:rotate(-90deg);transform-origin:center;animation:ring .7s cubic-bezier(.6,0,.3,1) forwards,ringfill .3s .7s forwards}
+.donering path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:tick .35s .85s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+@keyframes ringfill{to{fill:#2E5BD8;stroke:#2E5BD8}}
+@keyframes tick{to{stroke-dashoffset:0}}
+.sent.ok .hd{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.sent.ok .hd b{margin:0}
+@media (prefers-reduced-motion:reduce){.edgeglow::before,.edgeglow::after{animation:none}.donering circle,.donering path{animation:none;stroke-dashoffset:0}.donering circle{fill:#2E5BD8;stroke:#2E5BD8}}
 </style>
 </head>
 <body>
 <div class="prog" id="prog" aria-hidden="true"></div>
+<div class="edgeglow" aria-hidden="true"></div>
+<nav class="mmenu" id="mmenu" aria-label="Menu"><a href="#build" style="--k:0">What we build</a><a href="#work" style="--k:1">Work</a><a href="#process" style="--k:2">Process</a><a href="#pricing" style="--k:3">Pricing</a><a href="#start" style="--k:4">Start a build</a></nav>
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="Ensign Studio home"><svg class="mark" viewBox="0 0 56 64" aria-hidden="true"><rect class="ink" x="0" y="0" width="9" height="64"/><path class="fl" d="M9 0H56L49 7.5L56 15H9Z"/><rect class="ink" x="9" y="24.5" width="32" height="15"/><rect class="ink" x="9" y="49" width="44" height="15"/></svg>Ensign Studio</a>
   <nav class="links"><a href="#build">What we build</a><a href="#work">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a></nav>
   <a class="btn" href="#start">Start a build</a>
+  <button class="menubtn" id="menubtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i><i></i></button>
 </div></header>
 
 <section class="hero" id="top">
@@ -317,8 +394,8 @@ section{padding:calc(110px * var(--z,1)) 0}
       <p class="label">Brand studio in Cape Town</p>
       <h1 style="margin-top:18px">Your brand,<br><span class="hi">flown high</span></h1>
       <p class="lede">An ensign is the flag a ship raises to tell the world who it is. We build yours: research, identity, a website, shop, CRM and launch videos, as one connected system, in about three weeks.</p>
-      <div class="ctas"><a class="btn" href="#start">Start a build →</a><a class="btn ghost" href="#work">See the work</a></div>
-      <div class="meta"><div><b>8</b>modules, one system</div><div><b>~3 wks</b>brief to launch</div><div><b>1</b>team, start to finish</div></div>
+      <div class="ctas"><a class="btn" href="#start">Start a build →</a><button class="btn ghost filmbtn" id="filmbtn" type="button"><span class="pp" aria-hidden="true"></span>Watch the film</button></div>
+      <div class="meta"><div><b><span data-odo="8">8</span></b>modules, one system</div><div><b>~<span data-odo="3">3</span> wks</b>brief to launch</div><div><b><span data-odo="1">1</span></b>team, start to finish</div></div>
     </div>
     <div></div>
   </div>
@@ -391,15 +468,18 @@ section{padding:calc(110px * var(--z,1)) 0}
 
 <section id="pricing" style="background:#EDEAE3"><div class="wrap">
   <div class="head rv"><div><p class="label">Pricing</p><h2>Clear packages, no surprises</h2></div><p>Starting prices in rand, excluding VAT. 50% deposit starts the build, the balance is due at launch.</p></div>
-  <div class="tiers rv">
+  <div class="billing rv" role="group" aria-label="Show prices for"><span id="bl-b" class="on">Builds</span><button class="sw" id="billsw" role="switch" aria-checked="false" aria-labelledby="bl-m"><i></i></button><span id="bl-m">Monthly plans</span></div>
+  <div class="pricebox">
+  <div class="tiers rv" data-view="builds">
     <div class="tier"><p class="t">1 week</p><h3>Launch Kit</h3><div class="price">R12 000</div><ul><li>Research and name check</li><li>Brand identity</li><li>Website</li><li>One 9:16 launch ad</li></ul></div>
     <div class="tier hot"><p class="t">2 weeks</p><h3>Growth Build</h3><div class="price">R35 000</div><ul><li>Everything in Launch Kit</li><li>Shop and online ordering</li><li>CRM and dashboards</li><li>Two ads (9:16 and 16:9)</li></ul></div>
     <div class="tier"><p class="t">3 weeks</p><h3>Full Build</h3><div class="price">R75 000</div><ul><li>All eight modules</li><li>Live tracking and staff or driver app</li><li>End-to-end tested launch</li><li>Training and runbook</li></ul></div>
   </div>
-  <div class="plans rv">
+  <div class="plans" data-view="plans" hidden>
     <div class="plan"><div><b>Care</b><br><span>Hosting, updates, monthly report</span></div><i>R2 500/mo</i></div>
     <div class="plan"><div><b>Grow</b><br><span>Care + 2 new ads a month</span></div><i>R6 500/mo</i></div>
     <div class="plan"><div><b>Partner</b><br><span>Grow + weekly content, campaigns</span></div><i>R12 000/mo</i></div>
+  </div>
   </div>
 </div></section>
 
@@ -414,7 +494,7 @@ section{padding:calc(110px * var(--z,1)) 0}
     <label>What do you need?<div class="pills" id="needs"></div></label>
     <label for="f-msg">Anything else<textarea id="f-msg" name="msg" rows="3"></textarea></label>
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn" type="submit" id="sendBtn" style="justify-self:start">Send my brief →</button>
+    <button class="btn" type="submit" id="sendBtn" style="justify-self:start"><span class="morph" id="sendTxt">Send my brief →</span><span class="count" id="sendCount" aria-hidden="true">0</span></button>
     <div class="sent" id="sent" role="status"></div>
   </form>
 </div></section>
@@ -487,7 +567,7 @@ $('#brief').addEventListener('submit', async e => {
   const text = `New brief for Ensign Studio\nName: ${name}\nBusiness: ${biz}\nPhone: ${phone}\nEmail: ${email || '-'}\nWhat they do: ${v('what') || '-'}\nNeeds: ${needs}\nNotes: ${v('msg') || '-'}`;
   const chatText = `Hi Ensign, I'm ${name} from ${biz}. I just sent you a brief on your website.`;
   const done = (title, body, chat) => {
-    out.className = 'sent on ok'; out.innerHTML = `<b></b><span></span><div class="acts"></div>`;
+    out.className = 'sent on ok'; out.innerHTML = `<div class="hd"><svg class="donering" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="22"/><path d="M15 25.5l6.5 6.5L35 18.5"/></svg><b></b></div><span></span><div class="acts"></div>`;
     out.querySelector('b').textContent = title; out.querySelector('span').textContent = body;
     const acts = out.querySelector('.acts');
     if (chat && C.whatsapp) acts.insertAdjacentHTML('beforeend', `<a class="btn" href="${waLink(chatText)}" target="_blank" rel="noopener">Continue on WhatsApp →</a>`);
@@ -495,22 +575,98 @@ $('#brief').addEventListener('submit', async e => {
     acts.querySelector('[href="#book"]')?.addEventListener('click', () => $('#bookBtn')?.click());
   };
   if (C.web3formsKey) {
-    btn.disabled = true; btn.textContent = 'Sending…';
+    btn.disabled = true; morph($('#sendTxt'), 'Sending…'); document.body.classList.add('sending');
     try {
       const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: C.web3formsKey, subject: `New brief: ${biz}`, from_name: 'Ensign Studio website', name, business: biz, phone, email: email || undefined, replyto: email || undefined, what: v('what'), needs, message: v('msg') || '-' }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.success === false) throw new Error(j.message || r.status);
-      form.reset(); done('Brief sent', `Thanks, ${name}. We'll come back to you with a plan and a price.`, true);
+      form.reset(); updateCount(); morph($('#sendTxt'), 'Sent ✓'); done('Brief sent', `Thanks, ${name}. We'll come back to you with a plan and a price.`, true);
     } catch (err) {
       out.className = 'sent on'; out.innerHTML = C.whatsapp ? `Your brief didn't send. Check your connection and try again, or <a href="${waLink(text)}" target="_blank" rel="noopener">send it on WhatsApp</a>.` : `Your brief didn't send. Check your connection and try again in a minute.`;
-    } finally { btn.disabled = false; btn.textContent = 'Send my brief →'; }
+    } finally { document.body.classList.remove('sending'); btn.disabled = false; setTimeout(() => morph($('#sendTxt'), 'Send my brief →'), 3200); }
     return;
   }
   if (C.whatsapp) { window.open(waLink(text), '_blank', 'noopener'); done('Almost there', 'WhatsApp has opened with your brief typed out. Press send there and we\'ll take it from there.', false); return; }
   out.className = 'sent on'; out.innerHTML = 'Our contact details are being set up. Copy your brief below and send it to us once they are live.<code></code>'; out.querySelector('code').textContent = text;
 });
 
+
+
+// ===== high-craft transitions =====
+// 4 text morph: letters both words share stay put, the rest blur out and in
+function morph(el, next) {
+  if (!el) return; const prev = el.textContent; if (prev === next) return;
+  if (reduced) { el.textContent = next; return; }
+  let k = 0; while (k < prev.length && k < next.length && prev[k] === next[k]) k++;
+  el.innerHTML = [...prev].map((c, i) => `<span class="c">${c === ' ' ? '&nbsp;' : c.replace(/[&<>]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[x]))}</span>`).join('');
+  const cs = [...el.children]; cs.slice(k).forEach(c => c.classList.add('out'));
+  setTimeout(() => { cs.slice(k).forEach(c => c.remove());
+    [...next.slice(k)].forEach((c, i) => { const sp = document.createElement('span'); sp.className = 'c in'; sp.style.animationDelay = i * 28 + 'ms'; sp.innerHTML = c === ' ' ? '&nbsp;' : c; el.appendChild(sp); });
+    el.setAttribute('aria-label', next); }, 200);
+}
+// 2 arc path: ticking a need flies a dot in an arc to the send button, which counts them
+function updateCount(bump) { const n = document.querySelectorAll('#needs input:checked').length, b = $('#sendCount'); b.textContent = n; b.classList.toggle('on', n > 0); if (bump && n) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } }
+document.getElementById('needs').addEventListener('change', e => {
+  const cb = e.target; if (!cb.matches('input[type=checkbox]')) return;
+  if (!cb.checked || reduced) return updateCount(cb.checked);
+  const a = cb.closest('label').getBoundingClientRect(), b = $('#sendBtn').getBoundingClientRect();
+  const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.right - 4, y1 = b.top - 2, cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - 140;
+  const pts = [...Array(13)].map((_, i) => { const t = i / 12, u = 1 - t; return { transform: `translate(${u * u * x0 + 2 * u * t * cx + t * t * x1}px,${u * u * y0 + 2 * u * t * cy + t * t * y1}px) scale(${1 - t * .45})` }; });
+  const d = document.createElement('div'); d.className = 'arcdot'; document.body.appendChild(d);
+  d.animate(pts, { duration: 720, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = () => { d.remove(); updateCount(true); };
+});
+// 3 squash and stretch: billing switch between builds and monthly plans
+const sw = $('#billsw');
+sw.addEventListener('click', () => {
+  const on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', on);
+  if (!reduced) { sw.classList.remove('squash'); void sw.offsetWidth; sw.classList.add('squash'); }
+  $('#bl-b').classList.toggle('on', !on); $('#bl-m').classList.toggle('on', on);
+  document.querySelector('.pricebox .tiers').hidden = on; document.querySelector('.pricebox .plans').hidden = !on;
+  if (on) document.querySelectorAll('.pricebox .plans [data-odo-wrap]').forEach(o => rollTo(o));
+});
+// 5 + 7 phone menu: the icon morphs to a cross and the links fan out one by one
+const mb = $('#menubtn'), mm = $('#mmenu');
+const setMenu = open => { mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); mm.classList.toggle('open', open); };
+mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+mm.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); closeFilm(); } });
+// 6 genie: the film opens from its button and is sucked back into it on close
+let filmEl = null;
+function rectOf(el) { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+$('#filmbtn').addEventListener('click', () => {
+  if (filmEl) return;
+  filmEl = document.createElement('div'); filmEl.className = 'film'; filmEl.setAttribute('role', 'dialog'); filmEl.setAttribute('aria-modal', 'true'); filmEl.setAttribute('aria-label', 'Ensign Studio brand film');
+  filmEl.innerHTML = `<div class="box"><button class="x" aria-label="Close film">×</button><video src="media/film/ensign-raise-your-flag.mp4" playsinline controls autoplay></video></div>`;
+  document.body.appendChild(filmEl); requestAnimationFrame(() => filmEl.classList.add('on'));
+  const box = filmEl.querySelector('.box'), b = rectOf($('#filmbtn')), r = box.getBoundingClientRect();
+  const dx = b.x - (r.left + r.width / 2), dy = b.y - (r.top + r.height / 2);
+  if (!reduced) box.animate([{ transform: `translate(${dx}px,${dy}px) scale(.06)`, opacity: .4, clipPath: 'polygon(46% 0,54% 0,100% 100%,0 100%)' }, { transform: 'none', opacity: 1, clipPath: 'polygon(0 0,100% 0,100% 100%,0 100%)' }], { duration: 560, easing: 'cubic-bezier(.2,.9,.2,1)' });
+  filmEl.querySelector('.x').onclick = closeFilm; filmEl.onclick = e => { if (e.target === filmEl) closeFilm(); };
+  filmEl.querySelector('.x').focus();
+});
+function closeFilm() {
+  if (!filmEl) return; const el = filmEl; filmEl = null; const box = el.querySelector('.box'); el.querySelector('video').pause(); el.classList.remove('on');
+  if (reduced) { el.remove(); $('#filmbtn').focus(); return; }
+  const b = rectOf($('#filmbtn')), r = box.getBoundingClientRect(), dx = b.x - (r.left + r.width / 2), dy = b.y - (r.top + r.height / 2);
+  // genie: the bottom pinches toward the button first, then the whole window pours in
+  box.animate([
+    { transform: 'none', clipPath: 'polygon(0 0,100% 0,100% 100%,0 100%)', opacity: 1 },
+    { transform: `translate(${dx * .25}px,${dy * .45}px) scale(.82,.62)`, clipPath: 'polygon(4% 0,96% 0,58% 100%,42% 100%)', opacity: 1, offset: .45 },
+    { transform: `translate(${dx}px,${dy}px) scale(.04,.06)`, clipPath: 'polygon(40% 0,60% 0,52% 100%,48% 100%)', opacity: .2 }
+  ], { duration: 620, easing: 'cubic-bezier(.6,0,.3,1)' }).onfinish = () => { el.remove(); const fb = $('#filmbtn'); fb.focus(); fb.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08,.92)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'cubic-bezier(.3,1.6,.5,1)' }); };
+}
+// 8 odometer: digits roll into place with a motion blur
+function buildOdo(el, value) {
+  const str = String(value); el.textContent = ''; el.classList.add('odo'); el.dataset.odoWrap = str; el.setAttribute('aria-label', el.getAttribute('aria-label') || str);
+  [...str].forEach(ch => { if (/\d/.test(ch)) { const d = document.createElement('span'); d.className = 'd'; d.innerHTML = `<span aria-hidden="true">${[...Array(10)].map((_, i) => `<b>${i}</b>`).join('')}</span>`; d.dataset.to = ch; el.appendChild(d); } else { const t = document.createElement('span'); t.textContent = ch === ' ' ? '\u00a0' : ch; t.setAttribute('aria-hidden', 'true'); el.appendChild(t); } });
+}
+function rollTo(el) { el.classList.remove('done'); el.classList.add('rolling'); el.querySelectorAll('.d').forEach((d, i) => { const col = d.firstChild; col.style.transition = 'none'; col.style.transform = 'translateY(0)'; void col.offsetWidth; col.style.transition = ''; col.style.transitionDelay = (i * 70) + 'ms'; col.style.transform = `translateY(-${+d.dataset.to}em)`; }); setTimeout(() => el.classList.add('done'), 1300 + el.querySelectorAll('.d').length * 70); }
+const odos = [];
+document.querySelectorAll('[data-odo]').forEach(el => { buildOdo(el, el.dataset.odo); odos.push(el); });
+document.querySelectorAll('.tier .price, .plan i').forEach(el => { const txt = el.textContent.trim(); el.setAttribute('aria-label', txt); const wrap = document.createElement('span'); el.textContent = ''; el.appendChild(wrap); buildOdo(wrap, txt); odos.push(wrap); });
+if (reduced) odos.forEach(o => o.querySelectorAll('.d').forEach(d => { d.firstChild.style.transform = `translateY(-${+d.dataset.to}em)`; }));
+else odos.forEach(o => new IntersectionObserver(([e], ob) => { if (e.isIntersecting && o.offsetParent) { ob.disconnect(); rollTo(o); } }, { threshold: .6 }).observe(o));
 
 // ===== motion system =====
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -569,16 +725,6 @@ const onSteps = () => {
   stepEls.forEach((s, i) => s.classList.toggle('on', p >= i / stepEls.length + .02 || p >= 1));
 };
 addEventListener('scroll', onSteps, { passive: true }); onSteps();
-// prices count up
-document.querySelectorAll('.tier .price, .plan i').forEach(el => {
-  const m = el.textContent.match(/R([\d\s]+)/); if (!m || reduced) return;
-  const target = +m[1].replace(/\s/g, ''), tail = el.textContent.slice(m.index + m[0].length).trim(), sep = m[0].includes(' ');
-  const fmt = n => 'R' + (sep ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : n) + (tail ? (tail.startsWith('/') ? '' : ' ') + tail : '');
-  el.textContent = fmt(0);
-  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now();
-    const run = now => { const k = Math.min(1, (now - t0) / 1300), v = Math.round(target * (1 - Math.pow(1 - k, 3)) / 100) * 100; el.textContent = fmt(k < 1 ? v : target); if (k < 1) requestAnimationFrame(run); };
-    requestAnimationFrame(run); }, { threshold: .6 }).observe(el);
-});
 // phone floats with scroll
 const phone = $('#phone');
 if (phone && !reduced) addEventListener('scroll', () => { const r = phone.getBoundingClientRect(), k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; phone.style.transform = `translateY(${k * -40}px) rotate(${3 - k * 6}deg)`; }, { passive: true });
