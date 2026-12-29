@@ -6,7 +6,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 const BRANDS = [
   { name: 'Northside', tag: 'Client · delivery', bg: '#0B1410', fg: '#F2EEDF', ac: '#3CF0A0', motif: 'pin', line: 'The Northern Suburbs, delivered' },
   { name: 'IsiMork Electrical', short: 'IsiMork', tag: 'Client · electrical', bg: '#111317', fg: '#F5F5F0', ac: '#FFD23F', motif: 'bolt', line: 'Wired right, first time' },
-  { name: 'CleanSlate', tag: 'Client · car wash', bg: '#EEF4FF', fg: '#0E2A66', ac: '#2F6BFF', motif: 'bubbles', line: 'Book a wash in a minute' },
+  { name: 'Xclusive Service', short: 'Xclusive', tag: 'Client · branding', bg: '#0B0E11', fg: '#F2F4F7', ac: '#2FC6E8', motif: 'x', line: 'We bring your brand to life' },
   { name: 'Your brand', tag: 'Next · you', bg: '#C9472B', fg: '#FFFFFF', ac: '#FCE9E2', motif: 'flag', line: 'Flown high, seen far' },
   { name: 'Rise & Crumb', tag: 'Concept · bakery', bg: '#F4E7D3', fg: '#3B2416', ac: '#C8742E', motif: 'ring', line: 'Baked before sunrise' },
   { name: 'Ironveld', tag: 'Concept · gym', bg: '#1A1B1E', fg: '#EDEDED', ac: '#FF7A00', motif: 'bars', line: 'Train like it counts' },
@@ -28,6 +28,8 @@ function motif(x, m, cx, cy, s, c, bg) {
   else if (m === 'bolt') { x.beginPath(); x.moveTo(cx + s * .12, cy - s * .55); x.lineTo(cx - s * .28, cy + s * .06); x.lineTo(cx - s * .02, cy + s * .06); x.lineTo(cx - s * .14, cy + s * .55); x.lineTo(cx + s * .28, cy - s * .08); x.lineTo(cx + s * .02, cy - s * .08); x.closePath(); x.fill(); }
   else if (m === 'bubbles') { x.lineWidth = s * .06; [[0, -.1, .32], [.32, .28, .17], [-.3, .3, .12]].forEach(([a, b, r]) => { x.beginPath(); x.arc(cx + a * s, cy + b * s, r * s, 0, 7); x.stroke(); }); }
   else if (m === 'flag') { x.fillRect(cx - s * .42, cy - s * .55, s * .07, s * 1.1); x.beginPath(); x.moveTo(cx - s * .35, cy - s * .5); x.lineTo(cx + s * .45, cy - s * .5); x.lineTo(cx + s * .28, cy - s * .24); x.lineTo(cx + s * .45, cy + .02 * s); x.lineTo(cx - s * .35, cy + .02 * s); x.fill(); }
+  else if (m === 'x') { x.lineWidth = s * .16; x.lineCap = 'square'; x.beginPath(); x.moveTo(cx - s * .32, cy - s * .32); x.lineTo(cx + s * .32, cy + s * .32); x.moveTo(cx + s * .32, cy - s * .32); x.lineTo(cx - s * .32, cy + s * .32); x.stroke(); }
+  else if (m === 'x') { x.lineWidth = s * .16; x.lineCap = 'square'; x.beginPath(); x.moveTo(cx - s * .32, cy - s * .32); x.lineTo(cx + s * .32, cy + s * .32); x.moveTo(cx + s * .32, cy - s * .32); x.lineTo(cx - s * .32, cy + s * .32); x.stroke(); }
   else if (m === 'ring') { x.lineWidth = s * .1; x.beginPath(); x.arc(cx, cy, s * .36, 0, 7); x.stroke(); x.beginPath(); x.arc(cx, cy, s * .12, 0, 7); x.fill(); }
   else if (m === 'bars') { for (let i = 0; i < 3; i++) { const h = s * (.4 + i * .25); x.fillRect(cx - s * .4 + i * s * .3, cy + s * .45 - h, s * .2, h); } }
   else if (m === 'bean') { x.beginPath(); x.ellipse(cx, cy, s * .3, s * .42, .4, 0, 7); x.fill(); x.strokeStyle = bg; x.lineWidth = s * .05; x.beginPath(); x.moveTo(cx - s * .12, cy - s * .32); x.quadraticCurveTo(cx + s * .15, cy, cx - s * .08, cy + s * .34); x.stroke(); }

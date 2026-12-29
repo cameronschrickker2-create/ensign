@@ -375,6 +375,23 @@ body.sending .edgeglow{opacity:1}
 .sent.ok .hd{display:flex;align-items:center;gap:14px;margin-bottom:8px}
 .sent.ok .hd b{margin:0}
 @media (prefers-reduced-motion:reduce){.edgeglow::before,.edgeglow::after{animation:none}.donering circle,.donering path{animation:none;stroke-dashoffset:0}.donering circle{fill:#2E5BD8;stroke:#2E5BD8}}
+
+/* Xclusive case: a browser that scrolls their site, plus a phone */
+.xshow{position:relative;padding:26px 26px 40px;justify-self:stretch}
+.xshow .c{position:absolute;width:20px;height:20px;border:0 solid rgba(255,255,255,.35)}
+.xshow .c1{top:0;left:0;border-top-width:1px;border-left-width:1px}.xshow .c2{top:0;right:0;border-top-width:1px;border-right-width:1px}.xshow .c3{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}.xshow .c4{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.xbrowser{border-radius:14px;overflow:hidden;background:#0B0E11;box-shadow:0 0 0 1px var(--nline),0 40px 80px -30px rgba(47,198,232,.35)}
+.xbrowser .wbar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#161A22;border-bottom:1px solid var(--nline)}
+.xbrowser .wbar i{width:9px;height:9px;border-radius:50%;background:#3A414E}.xbrowser .wbar i:first-child{background:#2FC6E8}
+.xbrowser .wbar span{margin-left:10px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--nmuted)}
+.xview{height:min(420px,60vw);overflow-y:auto;scrollbar-width:none;outline:none}
+.xview::-webkit-scrollbar{display:none}
+.xview img{display:block;width:100%;height:auto}
+.xphone{position:absolute;right:-6px;bottom:8px;width:min(150px,28%);aspect-ratio:390/844;border-radius:22px;padding:6px;background:#05070A;box-shadow:0 0 0 1px var(--nline),0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(4deg)}
+.xphone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:16px;display:block}
+@media(max-width:860px){.xshow{padding:18px 0 34px}.xshow .c{display:none}.xphone{right:4px}}
+@media(max-width:480px){.nav .btn{display:none}.nav .wrap{justify-content:space-between}.menubtn{margin-left:auto}}
+.logo{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -416,7 +433,7 @@ body.sending .edgeglow{opacity:1}
 </div></section>
 
 <section class="work" id="work"><div class="wrap">
-  <div class="head rv"><div><p class="label">Work</p><h2>Brands we've raised</h2></div><p>Real builds for real local businesses: a delivery service, an electrician and a car wash.</p></div>
+  <div class="head rv"><div><p class="label">Work</p><h2>Brands we've raised</h2></div><p>Real builds for real local businesses: a delivery service, an electrician and a branding company.</p></div>
   <article class="case rv">
     <div>
       <p class="label">Delivery service · Northern Suburbs</p>
@@ -450,10 +467,20 @@ body.sending .edgeglow{opacity:1}
       <span class="tagline">Office app shown with example data</span>
     </div>
   </article>
-  <div class="minis">
-    
-    <article class="mini rv"><p class="label">Car wash</p><h3>CleanSlate</h3><p>A website with online booking, email alerts for every booking, an AI assistant for customer questions and WhatsApp replies.</p><div class="tags"><span>Booking app</span><span>AI assistant</span><span>WhatsApp</span><span>Website</span></div></article>
-  </div>
+  <article class="case rv" id="xclusive">
+    <div>
+      <p class="label">Branding &amp; print · Cape Town</p>
+      <h3>Xclusive Service</h3>
+      <p>A branding company that does printing, signage, brand activations and corporate gifts needed a website as sharp as its work. We built it around their own event photos, with a live preview so clients can see their brand on a product before they ask for a quote.</p>
+      <ul><li>Dark, motion-led website with a filterable gallery of their jobs</li><li>"Try it" preview: type a business name, pick a colour and a product</li><li>Quote form that opens WhatsApp with the details filled in</li><li>Websites, shops and CRMs offered to their clients through Ensign</li></ul>
+      <a class="btn" href="https://xclusiveservice.co.za/" target="_blank" rel="noopener">Visit the live site ↗</a>
+    </div>
+    <div class="xshow" id="xshow">
+      <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
+      <div class="xbrowser"><div class="wbar"><i></i><i></i><i></i><span>xclusiveservice.co.za</span></div><div class="xview" id="xview" tabindex="0" aria-label="Xclusive Service website preview. Scroll to browse."><img src="media/xclusive/site.webp" alt="The Xclusive Service website: hero, services, gallery of event jobs, the Try it product preview and the quote form" loading="lazy" width="1000" height="6526"></div></div>
+      <div class="xphone"><img src="media/xclusive/mobile.webp" alt="The Xclusive Service website on a phone" loading="lazy" width="390" height="844"></div>
+    </div>
+  </article>
 </div></section>
 
 <section id="process"><div class="wrap">
@@ -490,7 +517,7 @@ body.sending .edgeglow{opacity:1}
     <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
     <label for="f-biz">Business name<input id="f-biz" name="business" required></label>
     <div class="two"><label for="f-phone">WhatsApp or phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="e.g. 082 123 4567"></label><label for="f-email"><span>Email <span class="opt">(optional)</span></span><input id="f-email" name="email" type="email" autocomplete="email"></label></div>
-    <label for="f-what">What does your business do?<input id="f-what" name="what" placeholder="e.g. mobile car wash in Durbanville"></label>
+    <label for="f-what">What does your business do?<input id="f-what" name="what" placeholder="e.g. bakery in Durbanville"></label>
     <label>What do you need?<div class="pills" id="needs"></div></label>
     <label for="f-msg">Anything else<textarea id="f-msg" name="msg" rows="3"></textarea></label>
     <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -592,6 +619,21 @@ $('#brief').addEventListener('submit', async e => {
 });
 
 
+
+// Xclusive preview: the browser scrolls their site on its own until you take over
+{
+  const xv = $('#xview');
+  if (xv && !reduced) {
+    let last = 0, vis = false, acc = 0, dir = 1, prev = performance.now();
+    const poke = () => { last = performance.now(); };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => xv.addEventListener(ev, poke, { passive: true }));
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { prev = performance.now(); requestAnimationFrame(tick); } }, { threshold: .3 }).observe(xv);
+    function tick(now) { if (!vis) return; const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+      if (now - last > 3000) { const max = xv.scrollHeight - xv.clientHeight; acc += dt * 90 * dir; const st = Math.trunc(acc); if (st) { xv.scrollTop += st; acc -= st; }
+        if (xv.scrollTop >= max - 1) { dir = -1; last = now - 1500; } else if (xv.scrollTop <= 0 && dir < 0) { dir = 1; last = now - 1500; } }
+      requestAnimationFrame(tick); }
+  }
+}
 
 // ===== high-craft transitions =====
 // 4 text morph: letters both words share stay put, the rest blur out and in
